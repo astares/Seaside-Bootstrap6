@@ -1,0 +1,10 @@
+SmalltalkCISpec {
+  #loading : [
+    SCIMetacelloLoadSpec {
+      #baseline : 'Bootstrap6',
+      #directory : 'src',
+      #platforms : [ #pharo ],
+      #load : [ 'all' ]
+    }
+  ]
+}
