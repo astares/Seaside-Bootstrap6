@@ -3,7 +3,7 @@ Bootstrap 6 alpha.2 assets from the official jsDelivr CDN.
 "
 Class {
 	#name : 'SBS6CDNLibrary',
-	#superclass : 'WAFileMetadataLibrary',
+	#superclass : 'SBS6FileLibrary',
 	#category : 'Bootstrap6-Core-Libraries',
 	#package : 'Bootstrap6-Core',
 	#tag : 'Libraries'
@@ -15,7 +15,11 @@ SBS6CDNLibrary class >> addLoadScriptTo: html [
 		url: self cdnJSLocation;
 		attributeAt: 'type' put: 'module';
 		attributeAt: 'integrity' put: self cdnJSLocationIntegrity;
-		attributeAt: 'crossorigin' put: 'anonymous'
+		attributeAt: 'crossorigin' put: 'anonymous'.
+	html script
+		attributeAt: 'type' put: 'module';
+		with: 'import { Tooltip } from "', self cdnJSLocation,
+			'"; document.querySelectorAll(''[data-bs-toggle="tooltip"]'').forEach((element) => Tooltip.getOrCreateInstance(element));'
 ]
 
 { #category : 'accessing - defaults' }

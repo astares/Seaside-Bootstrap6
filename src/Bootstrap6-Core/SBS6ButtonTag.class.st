@@ -4,35 +4,57 @@ A Bootstrap 6 button with Seaside callback support and theme-aware variants.
 Class {
 	#name : 'SBS6ButtonTag',
 	#superclass : 'WAButtonTag',
+	#traits : 'SBS6TContextualStyled + SBS6TSizeStyled + SBS6TToggle + SBS6TDataTarget',
+	#classTraits : 'SBS6TContextualStyled classTrait + SBS6TSizeStyled classTrait + SBS6TToggle classTrait + SBS6TDataTarget classTrait',
 	#category : 'Bootstrap6-Core-Base',
 	#package : 'Bootstrap6-Core',
 	#tag : 'Base'
 }
 
+{ #category : 'testing' }
+SBS6ButtonTag class >> isAbstract [
+	^ self name = #SBS6ButtonTag
+]
+
+{ #category : 'defaults' }
+SBS6ButtonTag >> defaultModifier [
+	^ ''
+]
+
+{ #category : 'defaults' }
+SBS6ButtonTag >> defaultStyleClass [
+	^ 'btn'
+]
+
 { #category : 'initialization' }
 SBS6ButtonTag >> initialize [
 	super initialize.
-	self bePush
+	self
+		bePush;
+		class: self defaultStyleClass;
+		contextStyle: self defaultStyleClass;
+		modifier: self defaultModifier;
+		sizeStyle: self defaultStyleClass
 ]
 
 { #category : 'styles' }
 SBS6ButtonTag >> beOutline [
-	self class: 'btn-outline'
+	self attributeAt: 'class' put: 'btn-outline'
 ]
 
 { #category : 'styles' }
 SBS6ButtonTag >> beSolid [
-	self class: 'btn-solid'
+	self attributeAt: 'class' put: 'btn-solid'
 ]
 
 { #category : 'styles' }
 SBS6ButtonTag >> beSubtle [
-	self class: 'btn-subtle'
+	self attributeAt: 'class' put: 'btn-subtle'
 ]
 
 { #category : 'styles' }
 SBS6ButtonTag >> beText [
-	self class: 'btn-text'
+	self attributeAt: 'class' put: 'btn-text'
 ]
 
 { #category : 'attributes' }
